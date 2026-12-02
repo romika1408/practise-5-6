@@ -1,0 +1,2155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>SAFE GCS — защищённая НСУ (Практика 6, версия 2)</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+* { font-family: &quot;Segoe UI&quot;, &quot;Inter&quot;, sans-serif; font-size: 10pt; }
+QMainWindow, QWidget#centralwidget { background: #0d131a; color: #d6dee8; }
+QToolTip { background: #1b2633; color: #e6edf5; border: 1px solid #33465c; padding: 4px 8px; }
+QStatusBar { background: #0a0f15; color: #8a99ab; border-top: 1px solid #1d2835; }
+QFrame[role=&quot;header&quot;] { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #111c28, stop:1 #0d131a);
+                        border: none; border-bottom: 1px solid #1f2c3b; }
+QFrame[role=&quot;card&quot;] { background: #131c26; border: 1px solid #213041; border-radius: 12px; }
+QFrame[role=&quot;tile&quot;] { background: #0f1720; border: 1px solid #1e2b3a; border-radius: 10px; }
+QFrame[role=&quot;banner&quot;] { background: #0f1720; border: 1px solid #1e2b3a; border-radius: 8px; }
+QLabel { color: #d6dee8; background: transparent; }
+QLabel[role=&quot;appTitle&quot;] { font-size: 15pt; font-weight: 700; color: #f1f5f9; }
+QLabel[role=&quot;appSubtitle&quot;] { color: #7f8ea1; font-size: 9pt; }
+QLabel[role=&quot;cardTitle&quot;] { color: #5ccfe6; font-size: 9pt; font-weight: 700; }
+QLabel[role=&quot;caption&quot;] { color: #7f8ea1; font-size: 9pt; }
+QLabel[role=&quot;value&quot;] { color: #e8eef5; font-weight: 600; }
+QLabel[role=&quot;tileValue&quot;] { color: #f1f5f9; font-size: 15pt; font-weight: 700; }
+QLabel[role=&quot;tileValueBig&quot;] { color: #f1f5f9; font-size: 24pt; font-weight: 700; }
+QLabel[role=&quot;tileCaption&quot;] { color: #7f8ea1; font-size: 8pt; }
+QLabel[role=&quot;arrow&quot;] { color: #3b4c60; font-size: 14pt; font-weight: 700; }
+QLabel[role=&quot;tileValue&quot;][tone=&quot;red&quot;], QLabel[role=&quot;tileValueBig&quot;][tone=&quot;red&quot;] { color: #f87171; }
+QLabel[role=&quot;tileValue&quot;][tone=&quot;amber&quot;] { color: #fbbf24; }
+QLabel[role=&quot;tileValue&quot;][tone=&quot;green&quot;] { color: #4ade80; }
+QLabel[chip=&quot;true&quot;] { border-radius: 11px; padding: 2px 8px; font-size: 9pt; border: 1px solid #2a3a4d; color: #6f8094;
+                      background: #111a24; font-weight: 600; max-height: 24px; }
+QLabel[chip=&quot;true&quot;][tone=&quot;green&quot;]  { background: #12351f; color: #86efac; border-color: #22c55e; }
+QLabel[chip=&quot;true&quot;][tone=&quot;amber&quot;]  { background: #3a2a0a; color: #fcd34d; border-color: #f59e0b; }
+QLabel[chip=&quot;true&quot;][tone=&quot;red&quot;]    { background: #3b1114; color: #fca5a5; border-color: #ef4444; }
+QLabel[chip=&quot;true&quot;][tone=&quot;blue&quot;]   { background: #0f2547; color: #93c5fd; border-color: #3b82f6; }
+QLabel[chip=&quot;true&quot;][tone=&quot;grey&quot;]   { background: #1c2632; color: #cbd5e1; border-color: #64748b; }
+QLabel[chip=&quot;true&quot;][tone=&quot;outline&quot;]{ background: transparent; color: #5ccfe6; border: 1px dashed #5ccfe6; }
+QLabel[chip=&quot;true&quot;][tone=&quot;dim&quot;]    { background: transparent; color: #3e4f63; border-color: #1d2a38; }
+QLabel[role=&quot;banner&quot;] { border-radius: 8px; padding: 7px 12px; font-weight: 600; background: #0f1720;
+                        border: 1px solid #1e2b3a; color: #8a99ab; }
+QLabel[role=&quot;banner&quot;][tone=&quot;red&quot;]   { background: #2a0f12; color: #fca5a5; border-color: #7f1d1d; }
+QLabel[role=&quot;banner&quot;][tone=&quot;green&quot;] { background: #0e2618; color: #86efac; border-color: #166534; }
+QPushButton { background: #1a2532; color: #e2e8f0; border: 1px solid #2d3e52; border-radius: 8px; padding: 7px 14px; }
+QPushButton:hover { background: #223044; border-color: #3f5670; }
+QPushButton:pressed { background: #14202c; }
+QPushButton:disabled { background: #10171f; color: #3d4b5c; border-color: #18222e; }
+QPushButton[kind=&quot;primary&quot;] { background: #0e7490; border-color: #22b8d8; color: #ecfeff; font-weight: 600; }
+QPushButton[kind=&quot;primary&quot;]:hover { background: #0891b2; }
+QPushButton[kind=&quot;danger&quot;] { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; font-weight: 600; }
+QPushButton[kind=&quot;danger&quot;]:hover { background: #991b1b; }
+QPushButton[kind=&quot;primary&quot;]:disabled, QPushButton[kind=&quot;danger&quot;]:disabled { background: #10171f; color: #3d4b5c; border-color: #18222e; }
+QPushButton[kind=&quot;cmd&quot;] { font-size: 11pt; font-weight: 600; padding: 10px 12px; text-align: left; }
+QPushButton[kind=&quot;cmd&quot;]:disabled { color: #3d4b5c; }
+QPushButton[kind=&quot;ghost&quot;] { background: transparent; border: 1px solid #2d3e52; color: #9fb0c3; }
+QPushButton[kind=&quot;nav&quot;] { background: transparent; border: none; border-radius: 8px; color: #8a99ab; padding: 9px 12px;
+                          text-align: left; font-weight: 600; }
+QPushButton[kind=&quot;nav&quot;]:hover { background: #16212d; color: #d6dee8; }
+QPushButton[kind=&quot;nav&quot;]:checked { background: #13303b; color: #67e8f9; }
+QComboBox, QSpinBox, QDoubleSpinBox { background: #0f1720; color: #e2e8f0; border: 1px solid #2a3a4d; border-radius: 6px;
+                                      padding: 4px 8px; min-height: 22px; }
+QComboBox:hover, QSpinBox:hover, QDoubleSpinBox:hover { border-color: #3f5670; }
+QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus { border-color: #22b8d8; }
+QComboBox::drop-down { border: none; width: 20px; }
+QComboBox QAbstractItemView { background: #131c26; color: #e2e8f0; border: 1px solid #2a3a4d;
+                              selection-background-color: #0e7490; }
+QSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { width: 16px; border: none; }
+QCheckBox { color: #c8d3df; spacing: 8px; }
+QCheckBox::indicator { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #3f5670; background: #0f1720; }
+QCheckBox::indicator:checked { background: #0891b2; border-color: #22d3ee; }
+QProgressBar { background: #0f1720; border: 1px solid #213041; border-radius: 6px; text-align: center; color: #c8d3df;
+               min-height: 16px; font-size: 8pt; }
+QProgressBar::chunk { border-radius: 5px; background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #0e7490, stop:1 #22d3ee); }
+QProgressBar[role=&quot;danger&quot;]::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #b45309, stop:1 #ef4444); }
+QTableWidget, QListWidget, QTableView { background: #0f1720; alternate-background-color: #121c27; color: #d6dee8;
+                                        border: 1px solid #1e2b3a; border-radius: 8px; gridline-color: #1e2b3a;
+                                        selection-background-color: #164e63; selection-color: #ecfeff; }
+QHeaderView::section { background: #131c26; color: #7f8ea1; border: none; border-bottom: 1px solid #213041;
+                       padding: 6px 8px; font-weight: 600; font-size: 9pt; }
+QTableCornerButton::section { background: #131c26; border: none; }
+QGraphicsView { background: #0f1720; border: 1px solid #1e2b3a; border-radius: 8px; }
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background: #2a3a4d; border-radius: 4px; min-height: 30px; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background: #2a3a4d; border-radius: 4px; min-width: 30px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+QSplitter::handle { background: #0d131a; }
+QTabWidget::pane { border: 1px solid #213041; border-radius: 10px; top: -1px; background: #131c26; }
+QTabBar::tab { background: transparent; color: #7f8ea1; padding: 8px 16px; border: none; font-weight: 600; }
+QTabBar::tab:selected { color: #67e8f9; border-bottom: 2px solid #22d3ee; }
+QTabBar::tab:hover { color: #d6dee8; }
+QMessageBox { background: #131c26; }
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="centralLayout" stretch="0,1">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="headerBar">
+      <property name="role" stdset="0">
+       <string>header</string>
+      </property>
+      <layout class="QHBoxLayout" name="headerLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>18</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>18</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <item>
+        <layout class="QVBoxLayout" name="titleBox">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="labelTitle">
+           <property name="role" stdset="0">
+            <string>appTitle</string>
+           </property>
+           <property name="text">
+            <string>SAFE GCS</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="labelSubtitle">
+           <property name="role" stdset="0">
+            <string>appSubtitle</string>
+           </property>
+           <property name="text">
+            <string>Защищённая НСУ · MyProtocol v1 · CRC-16 · подтверждение команд</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacer1">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>10</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="captionLinkChip">
+         <property name="role" stdset="0">
+          <string>caption</string>
+         </property>
+         <property name="text">
+          <string>Канал</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="chipLink">
+         <property name="chip" stdset="0">
+          <string>true</string>
+         </property>
+         <property name="tone" stdset="0">
+          <string>red</string>
+         </property>
+         <property name="text">
+          <string>LOST</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="captionRegChip">
+         <property name="role" stdset="0">
+          <string>caption</string>
+         </property>
+         <property name="text">
+          <string>Регистрация</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="chipRegistration">
+         <property name="chip" stdset="0">
+          <string>true</string>
+         </property>
+         <property name="tone" stdset="0">
+          <string>dim</string>
+         </property>
+         <property name="text">
+          <string>нет</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="captionVehicleChip">
+         <property name="role" stdset="0">
+          <string>caption</string>
+         </property>
+         <property name="text">
+          <string>Борт</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="chipVehicle">
+         <property name="chip" stdset="0">
+          <string>true</string>
+         </property>
+         <property name="tone" stdset="0">
+          <string>dim</string>
+         </property>
+         <property name="text">
+          <string>sysid —</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="contentLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="cardModes">
+        <property name="role" stdset="0">
+         <string>card</string>
+        </property>
+        <layout class="QVBoxLayout" name="cardModesLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>14</number>
+         </property>
+         <property name="topMargin">
+          <number>12</number>
+         </property>
+         <property name="rightMargin">
+          <number>14</number>
+         </property>
+         <property name="bottomMargin">
+          <number>14</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="cardModesHead">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="cardModesTitle">
+             <property name="role" stdset="0">
+              <string>cardTitle</string>
+             </property>
+             <property name="text">
+              <string>МОДЕЛЬ СОСТОЯНИЙ ПОЛЁТА</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="stripLayout">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="chipModeIdle">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>78</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>IDLE</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelArrow1">
+             <property name="role" stdset="0">
+              <string>arrow</string>
+             </property>
+             <property name="text">
+              <string>›</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chipModeArmed">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>78</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>ARMED</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelArrow2">
+             <property name="role" stdset="0">
+              <string>arrow</string>
+             </property>
+             <property name="text">
+              <string>›</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chipModeTakeoff">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>78</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>TAKEOFF</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelArrow3">
+             <property name="role" stdset="0">
+              <string>arrow</string>
+             </property>
+             <property name="text">
+              <string>›</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chipModeCruise">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>78</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>CRUISE</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelArrow4">
+             <property name="role" stdset="0">
+              <string>arrow</string>
+             </property>
+             <property name="text">
+              <string>›</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chipModeReturn">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>78</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>RETURN</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelArrow5">
+             <property name="role" stdset="0">
+              <string>arrow</string>
+             </property>
+             <property name="text">
+              <string>›</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chipModeLand">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>78</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>LAND</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer2">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>10</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelFaultSep">
+             <property name="role" stdset="0">
+              <string>caption</string>
+             </property>
+             <property name="text">
+              <string>аварийный режим</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chipModeFault">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>78</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>FAULT</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="legendLayout">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="legendCurrent">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>green</string>
+             </property>
+             <property name="text">
+              <string>текущий</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="legendAllowed">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>outline</string>
+             </property>
+             <property name="text">
+              <string>разрешённый переход</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="legendForbidden">
+             <property name="chip" stdset="0">
+              <string>true</string>
+             </property>
+             <property name="tone" stdset="0">
+              <string>dim</string>
+             </property>
+             <property name="text">
+              <string>запрещён</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer3">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>10</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelBanner">
+             <property name="role" stdset="0">
+              <string>banner</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>420</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>Ожидание связи с бортом…</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="bodyLayout" stretch="0,0,1">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <layout class="QVBoxLayout" name="colA">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="cardLink">
+            <property name="role" stdset="0">
+             <string>card</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>300</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>330</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="cardLinkLayout">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>14</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <property name="rightMargin">
+              <number>14</number>
+             </property>
+             <property name="bottomMargin">
+              <number>14</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="cardLinkHead">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="cardLinkTitle">
+                 <property name="role" stdset="0">
+                  <string>cardTitle</string>
+                 </property>
+                 <property name="text">
+                  <string>КАНАЛ СВЯЗИ</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="linkSteps">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="chipLinkNormal">
+                 <property name="chip" stdset="0">
+                  <string>true</string>
+                 </property>
+                 <property name="tone" stdset="0">
+                  <string>dim</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="text">
+                  <string>Normal</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="chipLinkDegraded">
+                 <property name="chip" stdset="0">
+                  <string>true</string>
+                 </property>
+                 <property name="tone" stdset="0">
+                  <string>dim</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="text">
+                  <string>Degraded</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="chipLinkLost">
+                 <property name="chip" stdset="0">
+                  <string>true</string>
+                 </property>
+                 <property name="tone" stdset="0">
+                  <string>dim</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="text">
+                  <string>Lost</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="chipLinkRecovering">
+                 <property name="chip" stdset="0">
+                  <string>true</string>
+                 </property>
+                 <property name="tone" stdset="0">
+                  <string>dim</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="text">
+                  <string>Recovering</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="captionSilence">
+               <property name="role" stdset="0">
+                <string>caption</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="text">
+                <string>Тишина в канале (пороги: 1 с — деградация, 3 с — потеря)</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QProgressBar" name="progressSilence">
+               <property name="maximum">
+                <number>3000</number>
+               </property>
+               <property name="value">
+                <number>0</number>
+               </property>
+               <property name="textVisible">
+                <bool>true</bool>
+               </property>
+               <property name="format">
+                <string>нет пакетов</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="alarmRow">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="labelAlarmHint">
+                 <property name="role" stdset="0">
+                  <string>caption</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="text">
+                  <string>Аварийный диалог — один раз за сессию</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer4">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>10</width>
+                   <height>10</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnResetAlarm">
+                 <property name="kind" stdset="0">
+                  <string>ghost</string>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="text">
+                  <string>Сброс</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardQuality">
+            <property name="role" stdset="0">
+             <string>card</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>300</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>330</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="cardQualityLayout">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>14</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <property name="rightMargin">
+              <number>14</number>
+             </property>
+             <property name="bottomMargin">
+              <number>14</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="cardQualityHead">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="cardQualityTitle">
+                 <property name="role" stdset="0">
+                  <string>cardTitle</string>
+                 </property>
+                 <property name="text">
+                  <string>КАЧЕСТВО ДАННЫХ</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="qualityGrid">
+               <property name="horizontalSpacing">
+                <number>8</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>8</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QFrame" name="tileAccepted">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileAcceptedLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valAccepted">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="tone" stdset="0">
+                     <string>green</string>
+                    </property>
+                    <property name="text">
+                     <string>0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capAccepted">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>принято в модель</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QFrame" name="tileCrcErrors">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileCrcErrorsLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valCrcErrors">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capCrcErrors">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>ошибочно (CRC / формат)</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QFrame" name="tileRejected">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileRejectedLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valRejected">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capRejected">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>отклонено валидатором</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QFrame" name="tileInconsistent">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileInconsistentLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valInconsistent">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capInconsistent">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>баро ≠ GNSS (&gt; 50 м)</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QFrame" name="tileQuarantined">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileQuarantinedLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valQuarantined">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capQuarantined">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>проигнорировано (карантин)</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QFrame" name="tileLost">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileLostLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valLost">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capLost">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>потеряно по seq</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QFrame" name="tileV2">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileV2Layout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valV2">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capV2">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>кадров версии 2</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QFrame" name="tileRejectPct">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileRejectPctLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valRejectPct">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>0 %</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capRejectPct">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>доля отбраковки</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QProgressBar" name="progressReject">
+               <property name="role" stdset="0">
+                <string>danger</string>
+               </property>
+               <property name="maximum">
+                <number>100</number>
+               </property>
+               <property name="value">
+                <number>0</number>
+               </property>
+               <property name="textVisible">
+                <bool>true</bool>
+               </property>
+               <property name="format">
+                <string>%p % отбраковано</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer5">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>10</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="colB">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="cardTelemetry">
+            <property name="role" stdset="0">
+             <string>card</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>340</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>380</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="cardTelemetryLayout">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>14</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <property name="rightMargin">
+              <number>14</number>
+             </property>
+             <property name="bottomMargin">
+              <number>14</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="cardTelemetryHead">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="cardTelemetryTitle">
+                 <property name="role" stdset="0">
+                  <string>cardTitle</string>
+                 </property>
+                 <property name="text">
+                  <string>ТЕЛЕМЕТРИЯ · ТОЛЬКО ВАЛИДНЫЕ ДАННЫЕ</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="telemetryGrid" columnstretch="3,2">
+               <property name="horizontalSpacing">
+                <number>8</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>8</number>
+               </property>
+               <item row="0" column="0" rowspan="2">
+                <widget class="QFrame" name="tileAlt">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileAltLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valAlt">
+                    <property name="role" stdset="0">
+                     <string>tileValueBig</string>
+                    </property>
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capAlt">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>высота (барометр), м</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QFrame" name="tileAltGnss">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileAltGnssLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valAltGnss">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capAltGnss">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>высота GNSS, м</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QFrame" name="tileSpeed">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileSpeedLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valSpeed">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capSpeed">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>скорость, м/с</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QFrame" name="tileLat">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileLatLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valLat">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capLat">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>широта</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QFrame" name="tileLon">
+                 <property name="role" stdset="0">
+                  <string>tile</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="tileLonLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>8</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="valLon">
+                    <property name="role" stdset="0">
+                     <string>tileValue</string>
+                    </property>
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="capLon">
+                    <property name="role" stdset="0">
+                     <string>tileCaption</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="text">
+                     <string>долгота</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="telemetryBadges">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="chipFresh">
+                 <property name="chip" stdset="0">
+                  <string>true</string>
+                 </property>
+                 <property name="tone" stdset="0">
+                  <string>dim</string>
+                 </property>
+                 <property name="text">
+                  <string>нет данных</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="chipTrust">
+                 <property name="chip" stdset="0">
+                  <string>true</string>
+                 </property>
+                 <property name="tone" stdset="0">
+                  <string>green</string>
+                 </property>
+                 <property name="text">
+                  <string>доверенный</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="chipConsistency">
+                 <property name="chip" stdset="0">
+                  <string>true</string>
+                 </property>
+                 <property name="tone" stdset="0">
+                  <string>dim</string>
+                 </property>
+                 <property name="text">
+                  <string>баро/GNSS —</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer6">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>10</width>
+                   <height>10</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="vehicleStateRow">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="captionVehicleState">
+                 <property name="role" stdset="0">
+                  <string>caption</string>
+                 </property>
+                 <property name="text">
+                  <string>Состояние на борту:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="valVehicleState">
+                 <property name="role" stdset="0">
+                  <string>value</string>
+                 </property>
+                 <property name="text">
+                  <string>—</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer7">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>10</width>
+                   <height>10</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardCommands">
+            <property name="role" stdset="0">
+             <string>card</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>340</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>380</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="cardCommandsLayout">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>14</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <property name="rightMargin">
+              <number>14</number>
+             </property>
+             <property name="bottomMargin">
+              <number>14</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="cardCommandsHead">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="cardCommandsTitle">
+                 <property name="role" stdset="0">
+                  <string>cardTitle</string>
+                 </property>
+                 <property name="text">
+                  <string>КОМАНДЫ</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="takeoffRow">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="captionTakeoffAlt">
+                 <property name="role" stdset="0">
+                  <string>caption</string>
+                 </property>
+                 <property name="text">
+                  <string>Высота взлёта</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer8">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>10</width>
+                   <height>10</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spinTakeoffAlt">
+                 <property name="minimumSize">
+                  <size>
+                   <width>90</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="suffix">
+                  <string> м</string>
+                 </property>
+                 <property name="minimum">
+                  <number>5</number>
+                 </property>
+                 <property name="maximum">
+                  <number>200</number>
+                 </property>
+                 <property name="value">
+                  <number>30</number>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="commandGrid">
+               <property name="horizontalSpacing">
+                <number>8</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>8</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QPushButton" name="btnArm">
+                 <property name="kind" stdset="0">
+                  <string>cmd</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>42</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="text">
+                  <string>⏻  Взвести</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QPushButton" name="btnTakeoff">
+                 <property name="kind" stdset="0">
+                  <string>cmd</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>42</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="text">
+                  <string>⬆  Взлёт</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QPushButton" name="btnReturn">
+                 <property name="kind" stdset="0">
+                  <string>cmd</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>42</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="text">
+                  <string>↩  Возврат</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QPushButton" name="btnLand">
+                 <property name="kind" stdset="0">
+                  <string>cmd</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>42</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="text">
+                  <string>⬇  Посадка</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QPushButton" name="btnStop">
+                 <property name="kind" stdset="0">
+                  <string>cmd</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>На земле — разоружение, в полёте — возврат</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>42</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="text">
+                  <string>■  Стоп</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QPushButton" name="btnParams">
+                 <property name="kind" stdset="0">
+                  <string>cmd</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Некритичная команда: при деградации канала отправляется без подтверждения</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>42</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="text">
+                  <string>ⓘ  Параметры</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="pendingRow">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="captionPending">
+                 <property name="role" stdset="0">
+                  <string>caption</string>
+                 </property>
+                 <property name="text">
+                  <string>Ожидают ACK:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="labelPending">
+                 <property name="role" stdset="0">
+                  <string>value</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="text">
+                  <string>нет</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer9">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>10</width>
+                   <height>10</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer10">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>10</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="cardLog">
+          <property name="role" stdset="0">
+           <string>card</string>
+          </property>
+          <layout class="QVBoxLayout" name="cardLogLayout">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <property name="leftMargin">
+            <number>14</number>
+           </property>
+           <property name="topMargin">
+            <number>12</number>
+           </property>
+           <property name="rightMargin">
+            <number>14</number>
+           </property>
+           <property name="bottomMargin">
+            <number>14</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="cardLogHead">
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="cardLogTitle">
+               <property name="role" stdset="0">
+                <string>cardTitle</string>
+               </property>
+               <property name="text">
+                <string>ЖУРНАЛ СОБЫТИЙ</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="spacer11">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>10</width>
+                 <height>10</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QComboBox" name="comboLogFilter">
+               <property name="minimumSize">
+                <size>
+                 <width>140</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <item>
+                <property name="text">
+                 <string>Все события</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Только critical</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Без info</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnExportCsv">
+               <property name="kind" stdset="0">
+                <string>primary</string>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="text">
+                <string>Экспорт CSV</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tableLog">
+             <property name="editTriggers">
+              <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+             </property>
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+             <property name="selectionMode">
+              <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+             </property>
+             <property name="selectionBehavior">
+              <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+             </property>
+             <property name="showGrid">
+              <bool>false</bool>
+             </property>
+             <property name="wordWrap">
+              <bool>false</bool>
+             </property>
+             <attribute name="verticalHeaderVisible">
+              <bool>false</bool>
+             </attribute>
+             <attribute name="horizontalHeaderStretchLastSection">
+              <bool>true</bool>
+             </attribute>
+             <attribute name="horizontalHeaderHighlightSections">
+              <bool>false</bool>
+             </attribute>
+             <column>
+              <property name="text">
+               <string>Время</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Уровень</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>sysid</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Событие / причина</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,6 +1,10 @@
 # Практики 5 и 6 — ПО объектов наземной инфраструктуры
 
-- `Practical_05_FilteredFleetStation` — фильтрация телеметрии, реестр парка, публикация, журнал, карта.
-- `Practical_06_SafeProtocolStation` — модель состояний, валидация, монитор связи, собственный протокол MyProtocol (CRC-16, ACK).
+| Папка | Содержание |
+|---|---|
+| `Practical_05_FilteredFleetStation` | Практика 5: фильтрация телеметрии (эксп., Калман, комплементарный), реестр парка, публикация, журнал, карта |
+| `Practical_05_FilteredFleetStation_v2` | Практика 5, версия 2: та же логика, новый интерфейс (тёмная тема, навигация по разделам, плитки KPI) |
+| `Practical_06_SafeProtocolStation` | Практика 6: модель состояний, валидация, монитор связи, протокол MyProtocol (CRC-16, ACK), таблица тестирования в README |
+| `Practical_06_SafeProtocolStation_v2` | Практика 6, версия 2: та же логика, новый интерфейс (лента режимов, шаги канала, плитки метрик) |
 
-Сборка: Qt 6 (Widgets, Network, Charts), CMake. Открыть `CMakeLists.txt` в Qt Creator.
+Сборка: Qt 6 (Widgets, Network, Charts), CMake. Открыть `CMakeLists.txt` нужного проекта в Qt Creator.
